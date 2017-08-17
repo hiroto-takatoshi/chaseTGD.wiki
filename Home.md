@@ -2,7 +2,7 @@ A data-exchange situation is to let the source and target databases satisfy some
 
 ![](https://user-images.githubusercontent.com/11675824/29396932-042cf238-8356-11e7-99d0-db72d433a3f0.png)
 
-The star sign in the formula indicates the update policy, which means that if something is deleted on the other side, this tuple is supposed to be deleted as well. This part is yet to implement in the code.
+The star sign in the formula indicates the update policy, which means that if something is deleted on the other side, the tuple with the star sign is supposed to be deleted as well. This part is yet to implement in the code.
 
 Our rule is set to allow local insertions and deletions at the source and view at the same time. For either source and view, there are three kinds of tuples: local-inserted, local-deleted, and staged (similar to the concept in git). The source and target are offline by default. At some certain time, we order a sync event. We generate an image = staged + inserted - deleted for both source and view. We then loop the propagation on either directions, operating on the new image of source and view, until no more new tuples are generated(to avoid generating endless null values, we would stop to generate new right hand side tuples if the left hand side contains only nulls and no constants).  After the chase process to generate possible new tuples, we compare the modified image to the previous local image. Those inserted locally shall not be eliminated after the propagation from the other side. Also those deleted locally shall not be derived from the other side either. 
 
