@@ -17,3 +17,7 @@ To perform the chase process, we naively go through the entire images on both si
 The data structure is intuitive. A good example is given in the code. To compile the code, use g++ option -std=c++11 since some new language features are used. 
 
 Further goal of the study is to find out whether there is a direct way to judge whether a local update is safe, while checking as few staged tuples as possible (since the size might be rather large). If it's not 100% safe, we shall give a certainty, which would be helpful in production cases.
+
+For the reference, check out the original CDSS paper and the introductive paper on chase:
+[1] Collaborative data sharing via update exchange and provenance. Grigoris Karvounarakis et al 2013.
+[2] Data exchange: semantics and query answering. Fagin et al 2005.
