@@ -10,7 +10,19 @@ Our rule is set to allow local insertions and deletions at the source and view a
 
 Those two conditions create the conflict, and user would be informed to solve this, and the modifications will not be settled. If there isn't any conflict, the images will be staged into the view and source, the set of local-inserted and local-deleted would be cleaned.
 
-To perform the chase process, we naively go through the entire images on both sides. For a possible **"firing condition"**　on the left hand side, we first check if there is already some satisfying pattern on the right hand side. The condition would be: fully satisfied, where we do not need to insert anything; none satisfied, where we need to insert every atom following the right hand side of the TGD, either copy something from the left or insert a new labelled null value; partially satisfied, then we just insert missing tuples, however we need to sync the labels of the null values. The whole time complexity is polynomial O(n^(alpha+beta)). Also in order to prevent endless updating regarding null values, when a tuple consists nothing but nulls, we would stop using it to fire new empty tuples.
+A chase process tries to find out as much matching patterns as possible. To meet this goal, we may possibly need thoroughly go through the whole database. The chase is supposed to compute **universal solutions**, which is the most general solution over all, considering the example below. The capitalized cells are nulls, others constant. The J tuples are more general than J1 and J2. Nevertheless, the J tuples can find a homomorphism to any solution Ji.
+
+![](https://user-images.githubusercontent.com/11675824/29440280-6713ae20-83fe-11e7-8847-0f6335c866d9.png)
+
+![](https://user-images.githubusercontent.com/11675824/29440285-718153d0-83fe-11e7-97a6-ba7752cab67d.png)
+
+![](https://user-images.githubusercontent.com/11675824/29440291-79c7475c-83fe-11e7-9144-349e12409cdc.png)
+
+The chase procedure is equivalent to performing a datalog query. Datalog is an inferring language which calculates query results online, not offline. Theoretically, performing a datalog query produces the same universal solutions. However, the original datalog language does not support the existential quantifier, which is indispensable in our problem. There are various extensions to solve this problem, however they are rather complicated or lack certain details to help our understanding. The implementation of datalog is also chase-like, so we implement the chase anyway. The below picture shows the TGD with star sign in its equivalent datalog expression.
+
+![](https://user-images.githubusercontent.com/11675824/29441764-75b0bde2-8408-11e7-9830-47bea8287c4d.png)
+
+To perform the chase process, we naively go through the entire images on both sides. For a possible **"firing condition"**　on the left hand side, we first check if there is already some satisfying pattern on the right hand side. The condition would be: fully satisfied, where we do not need to insert anything; none satisfied, where we need to insert every atom following the right hand side of the TGD, either copy something from the left or insert a new labelled null value; partially satisfied, then we just insert missing tuples, however we need to sync the labels of the null values on existing atoms and none existing ones. The whole time complexity is polynomial O(n^(alpha+beta)). Also in order to prevent endless updating regarding null values, when a tuple consists nothing but nulls, we would stop using it to fire new empty tuples.
 
 ![](https://user-images.githubusercontent.com/11675824/29397493-85ce7f2a-8359-11e7-99e4-cb720752d105.png)
 
